@@ -1,0 +1,370 @@
+/* Impor Google Fonts di CSS (alternatif selain di HTML) */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&family=Permanent+Marker&display=swap');
+
+/*
+  Font yang kita gunakan:
+  - 'Anton': Untuk 'HAPPY BIRTHDAY' & 'HAPPY 22!!!'
+  - 'Permanent Marker': Untuk 'CANTIK'
+  - 'Gochi Hand': Untuk isi pesan
+*/
+
+body {
+    /* Latar belakang kertas kusut/krem */
+    background-color: #fdaacf;
+    font-family: 'Gochi Hand', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Kontainer utama yang menampung semuanya - Sekarang responsif dengan unit relatif */
+.scrapbook-container {
+    position: relative;
+    width: 90vw; /* Gunakan viewport width untuk responsivitas, max 950px di desktop */
+    max-width: 950px;
+    height: auto; /* Tinggi otomatis berdasarkan konten, bukan tetap */
+    min-height: 650px; /* Minimal tinggi untuk desktop */
+    
+    /* --- UBAH PROPERTI BACKGROUND DI SINI --- */
+    background-image: url('paper-texture.jpg'); /* <-- Ganti dengan NAMA FILE GAMBAR Anda */
+    background-size: cover; /* Akan menutupi seluruh area kontainer */
+    background-position: center center; /* Memposisikan gambar di tengah */
+    /* -------------------------------------- */
+
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Penting agar stiker dan bayangan tidak keluar batas */
+}
+
+/* ===== GAYA FOTO POLAROID ===== */
+.polaroid {
+    font-family: 'Anton', sans-serif;
+    text-align: center;
+    font-size: 2rem; /* Akan disesuaikan di media queries */
+    color: #333; /* Warna hitam/abu-abu tua */
+    margin: 15px 0 0 0; /* Memberi jarak 15px dari atas (dari foto) */
+    position: absolute;
+    top: 50px;
+    left: 40px; /* Akan disesuaikan di media queries */
+    background: #fff;
+    padding: 15px 15px 45px 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: rotate(-8deg);
+    z-index: 5;
+    width: 30vw; /* Responsif berdasarkan viewport, max 330px */
+    max-width: 330px;
+    box-sizing: border-box; /* Agar padding tidak menambah lebar */
+}
+
+.polaroid img {
+    width: 100%; /* Agar gambar mengisi penuh polaroid */
+    height: auto;
+    display: block;
+    border: 1px solid #eee;
+}
+
+/* ===== GAYA KERTAS CATATAN ===== */
+.note-paper {
+    position: absolute;
+    top: 70px;
+    right: 300px;
+    left: auto; /* Hapus left tetap, gunakan right untuk responsivitas */
+    width: 40vw; /* Responsif, max 450px */
+    max-width: 450px;
+    height: auto; /* Tinggi otomatis */
+    min-height: 450px;
+    background-color: #fff;
+    padding: 25px 40px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transform: rotate(4deg);
+    background-image: repeating-linear-gradient(
+        #fff 0px, 
+        #fff 23px, 
+        #9cdcfe 24px
+    );
+    line-height: 24px;
+    box-sizing: border-box; /* Agar padding tidak menambah lebar/tinggi */
+}
+
+.note-paper h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    line-height: 1.2;
+    color: #000;
+}
+
+.note-paper .highlight {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.8rem;
+    color: #e91e63; /* Warna pink */
+    margin-left: 10px;
+}
+
+.note-paper p {
+    font-family: 'Gochi Hand', cursive;
+    font-size: 1.4rem;
+    color: #333;
+    margin-top: 20px;
+    line-height: 1.6;
+    padding-right: 15px; 
+}
+
+/* ===== GAYA STIKER ===== */
+.sticker {
+    position: absolute;
+    z-index: 10; /* Pastikan stiker ada di lapisan paling atas */
+    border: none; /* Tambahkan ini untuk memastikan tidak ada border */
+}
+
+/* Sesuaikan ukuran dan posisi stiker dengan unit relatif */
+#sticker-bow {
+    top: 2vh;
+    left: 1vw;
+    width: 15vw; /* Responsif, max 150px */
+    max-width: 150px;
+    transform: rotate(-15deg);
+}
+
+#sticker-gem-blue {
+    top: 4vh;
+    right: 40vw; /* Responsif */
+    width: 8vw;
+    max-width: 80px;
+    transform: rotate(15deg);
+    z-index: 1;
+}
+
+#sticker-flower {
+    top: 4vh;
+    right: 8vw;
+    width: 12vw;
+    max-width: 120px;
+}
+
+#sticker-star {
+    bottom: 20vh;
+    left: 25vw;
+    width: 12vw;
+    max-width: 120px;
+    transform: rotate(15deg);
+    z-index: 6;
+}
+
+#sticker-gem-pink {
+    bottom: 20vh;
+    right: 20vw;
+    width: 11vw;
+    max-width: 110px;
+    transform: rotate(-35deg);
+}
+
+#sticker-dino {
+    bottom: 2.5vh;
+    right: 1vw;
+    width: 20vw;
+    max-width: 200px;
+    transform: rotate(15deg);
+}
+
+#sticker-cat1 {
+    bottom: 40vh;
+    right: 3vw;
+    width: 15vw;
+    max-width: 150px;
+    transform: rotate(15deg);
+}
+
+#sticker-biyu {
+    bottom: 15vh;
+    left: 2.5vw;
+    width: 12vw;
+    max-width: 120px;
+    transform: rotate(-15deg);
+    z-index: 6;
+}
+
+#sticker-cat2 {
+    bottom: -2.5vh;
+    right: 30vw;
+    width: 13vw;
+    max-width: 130px;
+}
+
+/* ===== GALERI FOTO BERJALAN ===== */
+.scrolling-gallery {
+    position: absolute;
+    bottom: 2vh;
+    left: 0;
+    width: 100%;
+    height: 12vh; /* Responsif */
+    max-height: 120px;
+    overflow: hidden;
+    z-index: 5;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.scrolling-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLeft 20s linear infinite;
+}
+
+.mini-polaroid {
+    width: 8vw; /* Responsif */
+    max-width: 80px;
+    background: #fff;
+    padding: 5px 5px 15px 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    margin: 1vh 1.5vw;
+    flex-shrink: 0;
+    transform: rotate(-4deg);
+}
+
+.mini-polaroid:nth-child(even) {
+    transform: rotate(5deg);
+}
+
+.mini-polaroid img {
+    width: 100%;
+    display: block;
+}
+
+@keyframes scrollLeft {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ===== MEDIA QUERIES UNTUK RESPONSIVITAS ===== */
+
+/* Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+    .scrapbook-container {
+        width: 95vw;
+        min-height: 500px; /* Kurangi tinggi minimal */
+    }
+    
+    .polaroid {
+        font-size: 1.5rem;
+        width: 40vw;
+        max-width: 250px;
+        left: 20px;
+        top: 30px;
+    }
+    
+    .note-paper {
+        right: 20px;
+        width: 50vw;
+        max-width: 350px;
+        min-height: 350px;
+        top: 50px;
+    }
+    
+    .note-paper h2 {
+        font-size: 2.5rem;
+    }
+    
+    .note-paper .highlight {
+        font-size: 2.2rem;
+    }
+    
+    .note-paper p {
+        font-size: 1.2rem;
+    }
+    
+    /* Sesuaikan stiker untuk tablet */
+    #sticker-bow { width: 18vw; max-width: 120px; }
+    #sticker-gem-blue { right: 60vw; width: 10vw; max-width: 60px; }
+    #sticker-flower { right: 10vw; width: 15vw; max-width: 100px; }
+    #sticker-star { left: 35vw; width: 15vw; max-width: 100px; }
+    #sticker-gem-pink { right: 25vw; width: 12vw; max-width: 90px; }
+    #sticker-dino { width: 22vw; max-width: 150px; }
+    #sticker-cat1 { width: 18vw; max-width: 120px; }
+    #sticker-biyu { width: 15vw; max-width: 100px; }
+    #sticker-cat2 { right: 40vw; width: 15vw; max-width: 100px; }
+    
+    .scrolling-gallery {
+        height: 15vh;
+        max-height: 100px;
+    }
+    
+    .mini-polaroid {
+        width: 10vw;
+        max-width: 60px;
+    }
+}
+
+/* Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .scrapbook-container {
+        width: 100vw;
+        min-height: 400px;
+        padding: 10px;
+    }
+    
+    .polaroid {
+        font-size: 1.2rem;
+        width: 50vw;
+        max-width: 200px;
+        left: 10px;
+        top: 20px;
+        transform: rotate(-5deg); /* Kurangi rotasi untuk mobile */
+    }
+    
+    .note-paper {
+        position: static; /* Ubah ke static untuk stack vertikal */
+        margin-top: 20px;
+        transform: none; /* Hapus rotasi di mobile */
+        width: 90vw;
+        max-width: none;
+        min-height: 300px;
+        right: auto;
+        left: auto;
+    }
+    
+    .note-paper h2 {
+        font-size: 2rem;
+    }
+    
+    .note-paper .highlight {
+        font-size: 1.8rem;
+    }
+    
+    .note-paper p {
+        font-size: 1rem;
+    }
+    
+    /* Sembunyikan atau kecilkan beberapa stiker di mobile untuk menghindari kekacauan */
+    .sticker {
+        display: none; /* Sembunyikan semua stiker di mobile, atau pilih yang penting */
+    }
+    
+    #sticker-bow, #sticker-star, #sticker-biyu { /* Tampilkan hanya beberapa */
+        display: block;
+        width: 20vw;
+        max-width: 80px;
+    }
+    
+    .scrolling-gallery {
+        height: 20vh;
+        max-height: 80px;
+        bottom: 10px;
+    }
+    
+    .mini-polaroid {
+        width: 12vw;
+        max-width: 50px;
+    }
+}
